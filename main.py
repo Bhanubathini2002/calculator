@@ -10,7 +10,7 @@ Features
 - Arithmetic:  + - * / // % **  and unary minus, correct precedence, parentheses.
 - Scientific functions: sin, cos, tan, asin, acos, atan, atan2, sinh, cosh,
   tanh, sqrt, cbrt, exp, log, log2, log10, pow, hypot, abs, round, floor, ceil,
-  trunc, factorial, gcd, degrees, radians, max, min.
+  trunc, factorial, gcd, degrees, radians, max, min, velocity.
 - Constants: pi, e, tau, inf.
 - Memory: `ans` holds the last result; define your own with `x = 3`.
 - Two modes:
@@ -55,6 +55,13 @@ def _cbrt(x):
     return math.copysign(abs(x) ** (1.0 / 3.0), x)
 
 
+def _velocity(distance, time):
+    """Speed as distance / time (unit-agnostic); time must be non-zero."""
+    if time == 0:
+        raise ValueError("time must be non-zero to compute velocity")
+    return distance / time
+
+
 _CONSTANTS = {
     "pi": math.pi,
     "e": math.e,
@@ -77,6 +84,8 @@ _FUNCTIONS = {
     "factorial": math.factorial, "gcd": math.gcd,
     "degrees": math.degrees, "radians": math.radians,
     "max": max, "min": min,
+    # physics
+    "velocity": _velocity,
 }
 
 
