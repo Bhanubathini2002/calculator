@@ -11,6 +11,7 @@ Features
 - Scientific functions: sin, cos, tan, asin, acos, atan, atan2, sinh, cosh,
   tanh, sqrt, cbrt, exp, log, log2, log10, pow, hypot, abs, round, floor, ceil,
   trunc, factorial, gcd, degrees, radians, max, min.
+- Kinematics: distance.
 - Constants: pi, e, tau, inf.
 - Memory: `ans` holds the last result; define your own with `x = 3`.
 - Two modes:
@@ -55,6 +56,11 @@ def _cbrt(x):
     return math.copysign(abs(x) ** (1.0 / 3.0), x)
 
 
+def _distance(speed, time):
+    """Travelled distance for a given speed and time (distance = speed * time)."""
+    return speed * time
+
+
 _CONSTANTS = {
     "pi": math.pi,
     "e": math.e,
@@ -77,6 +83,8 @@ _FUNCTIONS = {
     "factorial": math.factorial, "gcd": math.gcd,
     "degrees": math.degrees, "radians": math.radians,
     "max": max, "min": min,
+    # kinematics
+    "distance": _distance,
 }
 
 
